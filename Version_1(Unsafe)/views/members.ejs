@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Members</title>
+</head>
+
+<body>
+    <!-- Live wallpaper background (members page only) -->
+    <div class="bg-video">
+        <video autoplay muted loop playsinline>
+            <source src="/video/members.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="members-content">
+        <h1>Members</h1>
+
+        <p>Hello,
+            <!-- V1 unsafe: use <%- user.username %> -->
+            <%- user.username %>
+        </p>
+
+        <p><a href="/logout">Sign out</a></p>
+
+        <h2>Random image</h2>
+        <img src="<%= randomImage %>" alt="random" style="max-width:300px;" />
+
+        <hr />
+
+        <h2>User search</h2>
+        <form method="GET" action="/members">
+            <input name="search" value="<%= search %>" placeholder="search username..." />
+            <button type="submit">Search</button>
+        </form>
+
+        <h3>Results</h3>
+        <ul>
+            <% results.forEach(r=> { %>
+                <li>#<%= r.id %> - <%= r.username %>
+                </li>
+                <% }) %>
+        </ul>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/style.css" />
+    <title>Home</title>
+</head>
+
+<body>
+    <h1>Home</h1>
+
+    <% if (!user) { %>
+        <p>You are not logged in.</p>
+        <a href="/signup">Sign up</a> | <a href="/login">Log in</a>
+        <% } else { %>
+            <p>Hello,
+                <!-- V1 will be vulnerable if you change this to <%- user.username %> -->
+                <%= user.username %>
+            </p>
+            <a href="/members">Members</a> | <a href="/logout">Sign out</a>
+            <% } %>
+</body>
+
+</html>
