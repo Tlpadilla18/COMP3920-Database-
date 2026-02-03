@@ -6,6 +6,7 @@ const session = require("express-session");
 const MongoStore = require("connect-mongo").default;
 const bcrypt = require("bcrypt");
 const mysql = require("mysql2/promise");
+const fs = require("fs");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -16,13 +17,18 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const db = mysql.createPool({
     host: process.env.MYSQL_HOST,
-    port: Number(process.env.MYSQL_PORT || 3306),
+    port: Number(process.env.MYSQL_PORT),
     user: process.env.MYSQL_USER,
     password: process.env.MYSQL_PASSWORD,
     database: process.env.MYSQL_DATABASE,
     waitForConnections: true,
     connectionLimit: 10,
-    multipleStatements: false
+    multipleStatements: false,
+
+    ssl: {
+        ca: process.env.MYSQL_CA_CERT,
+        rejectUnauthorized: true,
+    },
 });
 
 app.use(
